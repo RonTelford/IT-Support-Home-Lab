@@ -123,7 +123,7 @@ TPM re-added and Secure Boot disabled — Portal still failed, because the new v
 
 ## Screenshots
 
-All screenshots for Tickets 1–8 are in `screenshots/` in this folder (54 files). The key proof shots are embedded above: the Ticket 1 modeling report, the Ticket 2 policy values, the Ticket 3 DNS findings and break test, the Ticket 4 FSMO output, the Ticket 5 replication summary, the Ticket 6 Report-only tab, the Ticket 7 exclusion and 5:20 PM verification, and the Ticket 8 KeySignTest failure, Noncompliant flip, and Compliant fix-back.
+The 15 proof screenshots for Tickets 1–8 are in `screenshots/` in this folder. The key proof shots are embedded above: the Ticket 1 modeling report, the Ticket 2 policy values, the Ticket 3 DNS findings and break test, the Ticket 4 FSMO output, the Ticket 5 replication summary, the Ticket 6 Report-only tab, the Ticket 7 exclusion and 5:20 PM verification, and the Ticket 8 KeySignTest failure, Noncompliant flip, and Compliant fix-back.
 
 ## Still to do
 
