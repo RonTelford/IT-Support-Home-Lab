@@ -65,6 +65,21 @@ Final `repadmin /replsummary` at 20:14:
 
 ![Forced Schema sync and clean 0/5 summary](screenshots/04-forced-schema-sync-clean-0-of-5.png)
 
+## Verification with dcdiag
+
+One tool saying "fixed" is a claim. I verified with a second tool: `dcdiag /test:dns` on DC01.
+
+- **Connectivity: passed**
+- **DNS: passed**
+- Partition tests ran on all five partitions — ForestDnsZones, DomainDnsZones, Schema, Configuration, and the domain — with no failures
+- Enterprise DNS test on `server2025boss.local`: **passed**
+
+![dcdiag /test:dns running on DC01](screenshots/05-dcdiag-dns-test-running.png)
+
+![dcdiag complete: all tests passed](screenshots/06-dcdiag-dns-all-passed.png)
+
+Fix it, then prove it with a second tool. repadmin said replication healed; dcdiag independently confirmed DNS and partitions. Two tools agreeing is proof.
+
 ## Key learning
 
 Read the delta and the error before touching anything. A 7-day delta with 100% Access Denied and error 1326 is a trust problem, not a network problem. And when most partitions heal but one doesn't, check the **last attempt time** before assuming it's still broken — a partition that hasn't retried since the fix may only need a forced replication, not another repair.
