@@ -8,6 +8,10 @@ Career-changer into IT support. 15 years in manufacturing and fabrication (weldi
 
 ## Projects
 
+### ☁️ [Azure Windows Server 2025 VM Lab](azure-windows-server-vm-lab/)
+Built a disposable Windows Server 2025 Datacenter VM in Microsoft Azure from scratch: image and edition selection, VM sizing and capacity troubleshooting, NSG-locked RDP, static private IP, auto-shutdown cost control, tagging, boot diagnostics, Remote Desktop, and Active Directory Domain Services + IIS role installation.
+→ [Full write-up + 19 redacted screenshots](azure-windows-server-vm-lab/)
+
 ### 🖥️ [Active Directory Home Lab](active-directory-lab/)
 A real, multi-machine Windows domain built from scratch in VMware Workstation and VirtualBox: two Windows Server 2025 domain controllers, domain-joined Windows 11 clients, OU design, AD sites, Group Policy, and DNS — including a full replication-failure diagnosis I troubleshot and fixed myself.
 → [Full write-up + 11 screenshots](active-directory-lab/)
@@ -22,7 +26,7 @@ A Microsoft 365 Business Premium trial tenant with a Windows 11 Pro test VM: tes
 
 ## Technical Skills
 
-Active Directory · Group Policy · DNS · TCP/IP & static IP configuration · Windows 10/11 · Windows Server · VMware Workstation · VirtualBox · User account management · Ticketing workflow · Hardware troubleshooting · Microsoft Entra ID (device join, in progress) · Microsoft Intune (device enrollment verified)
+Microsoft Azure · Azure Virtual Machines · NSGs · Active Directory · Group Policy · DNS · TCP/IP & static IP configuration · Windows 10/11 · Windows Server · IIS · VMware Workstation · VirtualBox · User account management · Ticketing workflow · Hardware troubleshooting · Microsoft Entra ID (device join, in progress) · Microsoft Intune (device enrollment verified)
 
 ---
 
