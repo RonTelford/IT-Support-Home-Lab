@@ -77,6 +77,23 @@ Size-name breakdown:
 - Local NVMe `d` sizes provide temporary scratch storage, not a replacement for the managed OS disk.
 - The `l` in a size name means low memory.
 
+### Why Standard security instead of Trusted Launch?
+
+I used Standard security for this disposable lab because Trusted Launch blocked the older, cheaper B-series VM sizes available to the free subscription, and the remaining deployable sizes were larger and more expensive. This was a compatibility and deployability tradeoff, not a production recommendation.
+
+Trusted Launch provides Secure Boot, a virtual TPM (vTPM), and boot-integrity monitoring. In a production or hybrid environment, those protections matter for BitLocker, Credential Guard, Windows Hello, and device attestation. On-premises servers use physical TPM/Secure Boot; Azure VMs should use Trusted Launch when the selected VM size supports it.
+
+Why is Standard acceptable here when a work environment should use Secure Boot/TPM protections? Because the risk profile is different. A work environment protects real users, real data, and systems that stay online; a compromised boot chain there can affect the whole organization, so Trusted Launch/Secure Boot is the right default. This lab is a short-lived practice VM with no production data, RDP restricted to one IP, daily auto-shutdown, and a planned resource-group deletion. I accepted the smaller lab risk to get a deployable, affordable VM in the free subscription, while documenting that production should use Trusted Launch.
+
+Compensating controls for this lab were:
+
+- RDP restricted to my public IP only (`/32`)
+- Daily auto-shutdown
+- No production data on the VM
+- Delete the entire resource group when the lab is finished
+
+Production rule: use Trusted Launch by default, verify VM-size compatibility first, and only fall back to Standard for a disposable, locked-down lab.
+
 ## 4. Configured the VM basics
 
 I used one disposable resource group, Central US, no infrastructure redundancy, Standard security, and Windows Server 2025 Datacenter x64 Gen2.
