@@ -253,6 +253,12 @@ I verified the domain with `Get-ADDomain`, `Get-ADDomainController`, `nltest`, a
 
 ![dcdiag results](screenshots/28-dcdiag-results.png)
 
+## 21. Verified IIS
+
+I opened `http://localhost` in Microsoft Edge on the VM and confirmed the default IIS welcome page loads. This proves the Web Server (IIS) role is installed, the default website is started, and the server can answer HTTP requests locally.
+
+![IIS default page](screenshots/29-iis-default-page.png)
+
 ## Skills practiced
 
 - Azure free-account and credit management
@@ -269,7 +275,7 @@ I verified the domain with `Get-ADDomain`, `Get-ADDomainController`, `nltest`, a
 - Active Directory Domain Services role installation and domain-controller promotion
 - New forest creation, DNS, Global Catalog, and functional levels
 - `nltest` and `dcdiag` health verification
-- IIS role installation
+- IIS role installation and default-page verification
 - Group Policy Management and RSAT tools
 - Static IP planning for a domain controller
 - Documentation and screenshot redaction
@@ -278,5 +284,5 @@ I verified the domain with `Get-ADDomain`, `Get-ADDomainController`, `nltest`, a
 
 1. Create OUs, users, and groups.
 2. Practice password resets, account lockouts, and Group Policy.
-3. Open the IIS default page and customize it.
+3. Customize the IIS default page.
 4. Delete the entire resource group when the lab is finished.
