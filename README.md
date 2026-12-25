@@ -10,7 +10,7 @@ Career-changer into IT support. 15 years in manufacturing and fabrication (weldi
 
 ### ☁️ [Azure Windows Server 2025 VM Lab](azure-windows-server-vm-lab/)
 Built a disposable Windows Server 2025 Datacenter VM in Microsoft Azure from scratch: image and edition selection, VM sizing and capacity troubleshooting, NSG-locked RDP, static private IP, auto-shutdown cost control, tagging, boot diagnostics, Remote Desktop, and Active Directory Domain Services + IIS role installation, domain-controller promotion for a new forest, and `nltest`/`dcdiag` health verification, and IIS default-page, custom-page, and intranet host-header verification.
-→ [Full write-up + 31 redacted screenshots](azure-windows-server-vm-lab/)
+→ [Full write-up + 32 redacted screenshots](azure-windows-server-vm-lab/)
 
 ### 🖥️ [Active Directory Home Lab](active-directory-lab/)
 A real, multi-machine Windows domain built from scratch in VMware Workstation and VirtualBox: two Windows Server 2025 domain controllers, domain-joined Windows 11 clients, OU design, AD sites, Group Policy, and DNS — including a full replication-failure diagnosis I troubleshot and fixed myself.
