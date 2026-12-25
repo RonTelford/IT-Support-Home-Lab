@@ -276,6 +276,12 @@ I opened `http://localhost` in Microsoft Edge on the VM and confirmed the defaul
 
 ![IIS default page](screenshots/29-iis-default-page.png)
 
+## 22. Customized the IIS page
+
+I created a custom `index.html` in `C:\inetpub\wwwroot` with PowerShell and refreshed `http://localhost`. The Boss Tech IT Lab page loaded, proving I can publish content to IIS and that the default document is being served correctly.
+
+![Custom IIS Boss Tech page](screenshots/30-custom-iis-boss-tech-page.png)
+
 ## Skills practiced
 
 - Azure free-account and credit management
@@ -292,7 +298,7 @@ I opened `http://localhost` in Microsoft Edge on the VM and confirmed the defaul
 - Active Directory Domain Services role installation and domain-controller promotion
 - New forest creation, DNS, Global Catalog, and functional levels
 - `nltest` and `dcdiag` health verification
-- IIS role installation and default-page verification
+- IIS role installation, default-page verification, and custom page publishing
 - Group Policy Management and RSAT tools
 - Static IP planning for a domain controller
 - Documentation and screenshot redaction
@@ -301,5 +307,5 @@ I opened `http://localhost` in Microsoft Edge on the VM and confirmed the defaul
 
 1. Create OUs, users, and groups.
 2. Practice password resets, account lockouts, and Group Policy.
-3. Customize the IIS default page.
+3. Add an IIS binding/host header and DNS record for an intranet name.
 4. Delete the entire resource group when the lab is finished.
