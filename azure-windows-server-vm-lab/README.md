@@ -202,6 +202,57 @@ I verified auto-shutdown remained enabled for 8:00 AM Central Time (US & Canada)
 
 **Learning point:** Verify cost controls after deployment; do not assume a creation-wizard setting stuck.
 
+## 19. Promoted the server to a domain controller
+
+I promoted `vm-course01` to the first domain controller in a new forest:
+
+- Forest/domain: `azure.bosstech.local`
+- NetBIOS name: `AZUREBOSS`
+- Forest and domain functional levels: Windows Server 2025
+- DNS Server: Yes
+- Global Catalog: Yes
+- Read-only domain controller: No
+- Database/log path: `C:\Windows\NTDS`
+- SYSVOL path: `C:\Windows\SYSVOL`
+
+![Domain Controller Options](screenshots/20-domain-controller-options.png)
+
+The DNS delegation warning was expected because this is a new forest with no authoritative parent zone.
+
+![DNS delegation warning](screenshots/21-dns-delegation-warning.png)
+
+I changed the NetBIOS name from the generic `AZURE` to `AZUREBOSS` so it is distinct from my home-lab domain.
+
+![NetBIOS name](screenshots/22-netbios-name.png)
+
+I kept the default AD database, log, and SYSVOL paths.
+
+![AD database paths](screenshots/23-ad-database-paths.png)
+
+The review page confirmed the forest, functional levels, DNS, Global Catalog, and preferred DNS configuration.
+
+![Promotion review](screenshots/24-promotion-review.png)
+
+All prerequisite checks passed. The static-IP warning is expected in Azure: Windows sees DHCP inside the guest, while Azure reserves the private IP as Static on the NIC. The DNS delegation warning is also expected for a new forest.
+
+![Prerequisites passed](screenshots/25-prerequisites-passed.png)
+
+After promotion and reboot, Server Manager showed AD DS, DNS, File and Storage Services, and IIS manageable.
+
+![AD DS, DNS, and IIS healthy](screenshots/26-ad-ds-dns-iis-healthy.png)
+
+## 20. Verified domain-controller health
+
+I verified the domain with `Get-ADDomain`, `Get-ADDomainController`, `nltest`, and `dcdiag`.
+
+`nltest /dsgetdc:azure.bosstech.local` found `vm-course01.azure.bosstech.local` at the static private IP and reported PDC, GC, DS, LDAP, KDC, TIMESERV, WRITABLE, and DNS flags.
+
+![nltest domain controller found](screenshots/27-nltest-domain-controller-found.png)
+
+`dcdiag` passed the partition and enterprise tests shown, including ForestDnsZones, DomainDnsZones, Schema, Configuration, domain, LocatorCheck, and Intersite tests. The SystemLog test reported a Secure Boot update error because this disposable VM uses Standard security instead of Trusted Launch; that is not an Active Directory failure.
+
+![dcdiag results](screenshots/28-dcdiag-results.png)
+
 ## Skills practiced
 
 - Azure free-account and credit management
@@ -215,7 +266,9 @@ I verified auto-shutdown remained enabled for 8:00 AM Central Time (US & Canada)
 - Auto-shutdown and cost control
 - Boot diagnostics
 - Windows Server Manager
-- Active Directory Domain Services role installation
+- Active Directory Domain Services role installation and domain-controller promotion
+- New forest creation, DNS, Global Catalog, and functional levels
+- `nltest` and `dcdiag` health verification
 - IIS role installation
 - Group Policy Management and RSAT tools
 - Static IP planning for a domain controller
@@ -223,9 +276,7 @@ I verified auto-shutdown remained enabled for 8:00 AM Central Time (US & Canada)
 
 ## Next steps
 
-1. Promote the server to a domain controller in a new lab forest.
-2. Verify DNS records and domain-controller health.
-3. Create OUs, users, and groups.
-4. Practice password resets, account lockouts, and Group Policy.
-5. Open the IIS default page and customize it.
-6. Delete the entire resource group when the lab is finished.
+1. Create OUs, users, and groups.
+2. Practice password resets, account lockouts, and Group Policy.
+3. Open the IIS default page and customize it.
+4. Delete the entire resource group when the lab is finished.
