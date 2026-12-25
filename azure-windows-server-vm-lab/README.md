@@ -282,6 +282,12 @@ I created a custom `index.html` in `C:\inetpub\wwwroot` with PowerShell and refr
 
 ![Custom IIS Boss Tech page](screenshots/30-custom-iis-boss-tech-page.png)
 
+## 23. Added an intranet name with DNS and an IIS host header
+
+I created a DNS A record for `intranet.azure.bosstech.local` pointing to the server's static private IP and added an IIS HTTP binding with that host header to the Default Web Site. Browsing to `http://intranet.azure.bosstech.local` loaded the Boss Tech IT Lab page, proving DNS resolution and IIS host-header routing work together. The browser shows “Not secure” because this lab page uses HTTP; production would use HTTPS with a trusted certificate.
+
+![IIS intranet host header](screenshots/31-iis-intranet-host-header.png)
+
 ## Skills practiced
 
 - Azure free-account and credit management
@@ -298,7 +304,7 @@ I created a custom `index.html` in `C:\inetpub\wwwroot` with PowerShell and refr
 - Active Directory Domain Services role installation and domain-controller promotion
 - New forest creation, DNS, Global Catalog, and functional levels
 - `nltest` and `dcdiag` health verification
-- IIS role installation, default-page verification, and custom page publishing
+- IIS role installation, default-page verification, custom page publishing, DNS A records, and host-header bindings
 - Group Policy Management and RSAT tools
 - Static IP planning for a domain controller
 - Documentation and screenshot redaction
@@ -307,5 +313,5 @@ I created a custom `index.html` in `C:\inetpub\wwwroot` with PowerShell and refr
 
 1. Create OUs, users, and groups.
 2. Practice password resets, account lockouts, and Group Policy.
-3. Add an IIS binding/host header and DNS record for an intranet name.
+3. Add HTTPS with a certificate for the intranet name.
 4. Delete the entire resource group when the lab is finished.
