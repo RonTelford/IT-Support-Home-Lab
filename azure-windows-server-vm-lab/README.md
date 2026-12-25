@@ -288,6 +288,12 @@ I created a DNS A record for `intranet.azure.bosstech.local` pointing to the ser
 
 ![IIS intranet host header](screenshots/31-iis-intranet-host-header.png)
 
+## 24. Stopped and deallocated the VM
+
+After the lab session, I stopped the VM from the Azure portal and confirmed the status was **Stopped (deallocated)**. Deallocation is what stops compute charges; shutting down inside Windows alone is not enough. Disks and the public IP can still incur small charges until the resource group is deleted.
+
+![VM stopped deallocated](screenshots/32-vm-stopped-deallocated.png)
+
 ## Skills practiced
 
 - Azure free-account and credit management
