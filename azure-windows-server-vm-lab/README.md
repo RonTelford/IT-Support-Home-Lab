@@ -1,0 +1,231 @@
+# Azure Windows Server 2025 VM Lab
+
+**Date:** December 25, 2026  
+**Built by:** LaRon Telford  
+**Goal:** Build a disposable Windows Server 2025 virtual machine in Microsoft Azure for Microsoft Cloud Support Associate study and hybrid Active Directory practice, while controlling cost and security from the start.
+
+This lab documents the full build: Azure free-account credits, image selection, VM sizing and capacity troubleshooting, networking, cost controls, deployment, Remote Desktop, Windows Server roles, and preparation for Active Directory promotion.
+
+> Account identifiers, email addresses, public IP addresses, and correlation IDs are redacted in the screenshots.
+
+## Final configuration
+
+| Setting | Choice |
+|---|---|
+| VM name | `vm-course01` |
+| Resource group | `vm-course01_group` |
+| Region | Central US |
+| Image | Windows Server 2025 Datacenter - x64 Gen2 |
+| Security type | Standard |
+| Size | Standard_D2as_v7 |
+| Compute | 2 vCPUs, 8 GiB RAM |
+| Estimated VM price | $0.1830/hour with subscription credits applying |
+| OS disk | Standard SSD, delete with VM |
+| RDP access | TCP 3389 restricted to my public IP as a `/32` |
+| Private IP | Static, reserved for future domain-controller/DNS use |
+| Auto-shutdown | 8:00 AM Central Time (US & Canada) |
+| Monitoring | Boot diagnostics with managed storage |
+| Tags | `environment=lab`, `owner=LaRon`, `workload=course`, expiration date |
+| Roles installed | Active Directory Domain Services and Web Server (IIS) |
+
+## 1. Started with Azure free-account credits
+
+I created a separate Azure free account for course practice and confirmed the $200 credit balance before creating resources. I did not upgrade to pay-as-you-go or remove the spending limit.
+
+![Azure free credits](screenshots/01-azure-free-credits.png)
+
+**Learning point:** A budget alert only notifies; it does not stop spending. A disposable resource group, auto-shutdown, and deleting resources when finished are the real cost controls.
+
+## 2. Compared Windows images
+
+The image list included Ubuntu, Windows Server 2025 Datacenter, Windows Server 2025 Datacenter: Azure Edition, Server Core, and Windows 11 Pro.
+
+![Windows Server image options](screenshots/02-windows-server-image-options.png)
+
+I chose **Windows Server 2025 Datacenter - x64 Gen2** because:
+
+- It includes Desktop Experience, Server Manager, and the full server-role set.
+- Plain Datacenter can run on physical hardware, local hypervisors, and Azure, which matches hybrid environments.
+- Azure Edition is optimized for Azure/Azure Local and supports Hotpatch, but it is virtual-only.
+- Server Core is command-line focused; I wanted the GUI for this practice session.
+- Windows 11 Pro is a client OS and does not provide the full server roles.
+
+**Learning point:** Azure Edition is the right choice for Azure-first features such as Hotpatch. Plain Datacenter is the better match for hybrid/on-premises Windows Server skills.
+
+## 3. Troubleshot VM size availability
+
+My first B-series choices were unavailable or greyed out for the subscription and region. Trusted Launch also blocks older B-series sizes such as B2s.
+
+![B-series sizes unavailable](screenshots/03-b-series-unavailable.png)
+
+I compared deployable sizes by vCPU, RAM, local storage, premium-storage support, generation, and monthly cost. I selected **Standard_D2as_v7** instead of paying more for a low-memory size with a temporary local NVMe disk.
+
+![VM size comparison](screenshots/04-vm-size-comparison.png)
+
+Size-name breakdown:
+
+- **D** = general-purpose family
+- **2** = 2 vCPUs
+- **a** = AMD processor
+- **s** = premium-storage capable
+- **_v7** = seventh generation
+
+**Learning points:**
+
+- A size appearing in the catalog does not mean the subscription can deploy it in that region.
+- Security type affects size compatibility.
+- Local NVMe `d` sizes provide temporary scratch storage, not a replacement for the managed OS disk.
+- The `l` in a size name means low memory.
+
+## 4. Configured the VM basics
+
+I used one disposable resource group, Central US, no infrastructure redundancy, Standard security, and Windows Server 2025 Datacenter x64 Gen2.
+
+![VM basics](screenshots/05-vm-basics.png)
+
+**Learning point:** Putting every lab resource in one resource group makes cleanup reliable: delete the group and the VM, disk, NIC, public IP, NSG, and virtual network go with it.
+
+## 5. Chose a cost-conscious OS disk
+
+I used a Standard SSD OS disk, enabled delete-with-VM, left Ultra Disk compatibility off, kept platform-managed encryption, and added no data disks.
+
+![OS disk settings](screenshots/06-os-disk-settings.png)
+
+**Learning point:** Premium SSD and extra disks were unnecessary for this practice VM. Disk and public IP charges can continue while a VM is stopped, so deletion is the clean end state.
+
+## 6. Locked down Remote Desktop
+
+Instead of leaving RDP open to all source addresses, I edited the network security group rule so TCP 3389 is allowed only from my public IP.
+
+![NSG RDP rule restricted to my IP](screenshots/07-nsg-rdp-my-ip.png)
+
+During validation, the portal did not persist the **My IP address** selection correctly. I fixed it by entering the address explicitly as a `/32`, using an explicit source-port range, and resolving the rule-priority validation message.
+
+**Learning point:** Never leave RDP open to the internet. Restrict the NSG source, use a strong local administrator password, and verify the final rule before deployment.
+
+## 7. Set management and patching options
+
+I enabled daily auto-shutdown, shutdown notification, and automatic patching by the OS. Disaster Recovery stayed off for this disposable lab.
+
+![Management and auto-shutdown settings](screenshots/08-management-auto-shutdown.png)
+
+Hotpatch was unavailable because this is plain Datacenter, not Azure Edition. I also corrected the time zone to Central Time (US & Canada), which follows daylight saving time.
+
+**Learning point:** Time-zone selection matters. A fixed UTC-06 zone would make the shutdown time drift relative to Milwaukee time during daylight saving time.
+
+## 8. Enabled boot diagnostics
+
+I enabled boot diagnostics with a managed storage account and left OS guest diagnostics and Application Insights health monitoring off.
+
+![Monitoring settings](screenshots/09-monitoring-boot-diagnostics.png)
+
+**Learning point:** Boot diagnostics helps troubleshoot startup failures without adding unnecessary monitoring services to a short-lived lab.
+
+## 9. Tagged the resources
+
+I added environment, owner, workload, and expiration tags for governance and cleanup.
+
+![Resource tags](screenshots/10-resource-tags.png)
+
+**Learning point:** Tags support cost reporting, ownership, automation, and finding temporary resources that should be deleted. Secrets and personal information never belong in tags.
+
+## 10. Reviewed cost and configuration before creating
+
+The review page showed Standard_D2as_v7 at **$0.1830/hour** with subscription credits applying.
+
+![Review and cost validation](screenshots/11-review-cost-validation.png)
+
+**Learning point:** Monthly estimates assume the VM runs 24/7. Hourly cost, auto-shutdown, disk/public-IP charges, and deletion plan are what control the real lab cost.
+
+## 11. Deployed the VM
+
+Deployment completed successfully in the disposable resource group.
+
+![Deployment complete](screenshots/12-deployment-complete.png)
+
+## 12. Connected by Remote Desktop
+
+After downloading the RDP file, I verified the certificate name matched `vm-course01` before accepting the self-signed certificate warning. I then signed in and reached the Windows Server desktop with Server Manager open.
+
+![Windows Server desktop and Server Manager](screenshots/13-server-manager-desktop.png)
+
+**Learning point:** A self-signed RDP certificate warning is expected on a new VM, but the computer name should still be verified before connecting.
+
+## 13. Learned the first-boot restart check
+
+When I opened Add Roles and Features, Windows warned that the server had a pending restart.
+
+![Pending restart warning](screenshots/14-pending-restart-lesson.png)
+
+I cancelled the wizard, restarted the VM, reconnected, and started the role installation again.
+
+**Learning point:** On a new Windows Server VM, check Windows Update and pending-restart state before installing roles, especially Active Directory Domain Services.
+
+## 14. Selected Active Directory and IIS roles
+
+I selected:
+
+- Active Directory Domain Services
+- Web Server (IIS)
+
+The wizard automatically added Group Policy Management, AD DS tools, Active Directory Administrative Center, and the Active Directory module for Windows PowerShell.
+
+![AD DS and IIS roles selected](screenshots/15-ad-ds-iis-roles-selected.png)
+
+I did not install DHCP Server because Azure's virtual network already provides DHCP. Certificate Services, WSUS, Hyper-V, and Remote Desktop Services are separate future labs.
+
+## 15. Confirmed the role installation
+
+The confirmation page showed AD DS, Group Policy Management, Remote Server Administration Tools, AD administration tools, PowerShell module, and IIS.
+
+![Role installation confirmation](screenshots/16-role-installation-confirmation.png)
+
+## 16. Verified installation success
+
+The installation succeeded. “Configuration required” means AD DS is installed but the server has not yet been promoted to a domain controller.
+
+![Role installation succeeded](screenshots/17-role-installation-succeeded.png)
+
+## 17. Reserved a static private IP
+
+Before domain-controller promotion, I changed the NIC private IP allocation to **Static** while keeping the same private address.
+
+![Static private IP configuration](screenshots/18-static-private-ip.png)
+
+**Learning point:** Domain clients locate domain controllers through DNS. A domain controller/DNS server needs a stable private IP so DNS records and authentication keep pointing to the right server.
+
+## 18. Verified auto-shutdown after deployment
+
+I verified auto-shutdown remained enabled for 8:00 AM Central Time (US & Canada), with notification before shutdown.
+
+![Auto-shutdown verified](screenshots/19-auto-shutdown-verified.png)
+
+**Learning point:** Verify cost controls after deployment; do not assume a creation-wizard setting stuck.
+
+## Skills practiced
+
+- Azure free-account and credit management
+- Azure Portal VM creation
+- Windows Server image and edition selection
+- VM size, generation, quota, capacity, and security-type troubleshooting
+- Resource groups and tagging
+- Managed disks and delete-with-VM settings
+- Virtual networks, NICs, public/private IPs, and NSGs
+- RDP security and certificate verification
+- Auto-shutdown and cost control
+- Boot diagnostics
+- Windows Server Manager
+- Active Directory Domain Services role installation
+- IIS role installation
+- Group Policy Management and RSAT tools
+- Static IP planning for a domain controller
+- Documentation and screenshot redaction
+
+## Next steps
+
+1. Promote the server to a domain controller in a new lab forest.
+2. Verify DNS records and domain-controller health.
+3. Create OUs, users, and groups.
+4. Practice password resets, account lockouts, and Group Policy.
+5. Open the IIS default page and customize it.
+6. Delete the entire resource group when the lab is finished.
