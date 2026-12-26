@@ -14,7 +14,7 @@ Source repo: https://github.com/RonTelford/bosstech-it-lab
 ## The pipeline
 Push to GitHub → GitHub Actions builds → Azure Static Web Apps publishes live worldwide with HTTPS.
 
-First run: **Success in 49 seconds**, verified live showing "Boss Tech IT Lab" and "Optimization drives outcomes."
+First run: **Success in 49 seconds**, verified live showing "Boss Tech IT Lab"
 
 ## What I learned
 - **Static vs dynamic:** static serves the same files to every visitor from cache; dynamic builds pages per user from a database. A static front end can call an API (Azure Functions) for dynamic data.
