@@ -280,11 +280,13 @@ I opened `http://localhost` in Microsoft Edge on the VM and confirmed the defaul
 
 I created a custom `index.html` in `C:\inetpub\wwwroot` with PowerShell and refreshed `http://localhost`. The Boss Tech IT Lab page loaded, proving I can publish content to IIS and that the default document is being served correctly.
 
+![Custom IIS Boss Tech page](screenshots/30-custom-iis-boss-tech-page.png)
 
 ## 23. Added an intranet name with DNS and an IIS host header
 
 I created a DNS A record for `intranet.azure.bosstech.local` pointing to the server's static private IP and added an IIS HTTP binding with that host header to the Default Web Site. Browsing to `http://intranet.azure.bosstech.local` loaded the Boss Tech IT Lab page, proving DNS resolution and IIS host-header routing work together. The browser shows “Not secure” because this lab page uses HTTP; production would use HTTPS with a trusted certificate.
 
+![IIS intranet host header](screenshots/31-iis-intranet-host-header.png)
 
 ## 24. Stopped and deallocated the VM
 
