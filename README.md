@@ -24,8 +24,11 @@ A Microsoft 365 Business Premium trial tenant with a Windows 11 Pro test VM: tes
 30 simulated support tickets across account/access, network, hardware, printers, and mobile — practicing the full ticket lifecycle: intake, troubleshooting, documentation, resolution, and escalation.
 → [Breakdown by category](service-desk-simulator/)
 
-## Technical Skills
+### ☁️ [Azure Static Web App + GitHub Actions CI/CD Lab](azure-static-web-app-cicd/)
+Deployed a Boss Tech IT Lab landing page live to Azure Static Web Apps (Free tier) with a GitHub Actions workflow that publishes on every push to `main` — first run succeeded in 49 seconds, with the deployment token stored only as a GitHub Actions secret.
+→ [Full write-up + proof links](azure-static-web-app-cicd/)
 
+## Technical Skills
 Microsoft Azure · Azure Virtual Machines · NSGs · Active Directory · Group Policy · DNS · TCP/IP & static IP configuration · Windows 10/11 · Windows Server · IIS · VMware Workstation · VirtualBox · User account management · Ticketing workflow · Hardware troubleshooting · Microsoft Entra ID (device join, in progress) · Microsoft Intune (device enrollment verified)
 
 ---
