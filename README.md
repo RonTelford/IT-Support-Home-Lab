@@ -4,7 +4,7 @@ Career-changer into IT support. 15 years in manufacturing and fabrication (weldi
 
 I lab across two personal Microsoft accounts — one I've had for years (laron.telford516), put to work when I started Azure study, and a second tenant I use to practice tenant-level administration the way a real environment separates it.
 
-**Location:** Milwaukee, WI — open to local roles and remote
+**Location:** Milwaukee, WI
 **Certifications:** Google IT Support · Microsoft IT Support · Google Cybersecurity
 **LinkedIn:** [linkedin.com/rontelford](https://www.linkedin.com/rontelford)
 
