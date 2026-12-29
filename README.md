@@ -1,6 +1,8 @@
 # LaRon Telford — IT Support Home Lab Portfolio
 
-Career-changer into IT support. 15 years in manufacturing and fabrication (welding, production) taught me how to troubleshoot under pressure, document work, and keep systems running — now I'm applying that to IT.
+IT Support Specialist in Milwaukee. I started in IT with CCNA coursework, spent a career in manufacturing and fabrication learning to troubleshoot under pressure, document the work, and keep systems running — then came back to the field I started in. I bring that same work ethic and reliability to IT support, and I lab constantly: Azure networking, Entra ID, Intune, Active Directory, each project documented below with proof.
+
+I'm company-goal and vision oriented. I learn the mission, align my work to it, and grow with the organization I'm part of.
 
 I lab across two personal Microsoft accounts — one I've had for years (laron.telford516), put to work when I started Azure study, and a second tenant I use to practice tenant-level administration the way a real environment separates it.
 
