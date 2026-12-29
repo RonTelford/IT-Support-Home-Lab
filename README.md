@@ -10,28 +10,32 @@ I lab across two personal Microsoft accounts — one I've had for years (laron.t
 
 ## Projects
 
-### ☁️ [Azure Windows Server 2025 VM Lab](azure-windows-server-vm-lab/)
-Built a disposable Windows Server 2025 Datacenter VM in Microsoft Azure from scratch: image and edition selection, VM sizing and capacity troubleshooting, NSG-locked RDP, static private IP, auto-shutdown cost control, tagging, boot diagnostics, Remote Desktop, and Active Directory Domain Services + IIS role installation, domain-controller promotion for a new forest, and `nltest`/`dcdiag` health verification, and IIS default-page, custom-page, and intranet host-header verification.
-→ [Full write-up + 32 redacted screenshots](azure-windows-server-vm-lab/)
+### ☁️ Azure Networking
+- **[Virtual Network Lab](azure-virtual-network-lab/)** — vnet-lab 10.0.0.0/16 with app subnet, built by hand in the portal.
+- **[Load Balancer Lab](azure-load-balancer-lab/)** — Standard public load balancer: frontend IP, backend pool, health probe, load-balancing rule. Built, proofed, then deleted to control cost.
+- **[Route Table Lab](azure-route-table-lab/)** — user-defined route (0.0.0.0/0 → None) associated to the app subnet; longest-prefix-match routing.
+- **[Network Security Group Lab](azure-network-security-group-lab/)** — nsg-app on the app subnet: Allow HTTP/HTTPS, explicit Deny-All, priority-ordered rules over Azure defaults.
+- **[Three-Tier NSG Lab — Defense in Depth](azure-three-tier-nsg-lab/)** — web/app/database tiers, each trusting only the tier in front: Internet → web (80/443) → app (web subnet only) → database (SQL 1433 from app subnet only, private subnet).
 
-### 🖥️ [Active Directory Home Lab](active-directory-lab/)
-A real, multi-machine Windows domain built from scratch in VMware Workstation and VirtualBox: two Windows Server 2025 domain controllers, domain-joined Windows 11 clients, OU design, AD sites, Group Policy, and DNS — including a full replication-failure diagnosis I troubleshot and fixed myself.
-→ [Full write-up + 11 screenshots](active-directory-lab/)
+### 🔐 Identity & Access
+- **[RBAC Custom Role Lab](azure-rbac-custom-role-lab/)** — onboarded a Marketing employee end to end: Entra ID user, security group, least-privilege custom role cloned from Reader, assigned to the group at resource-group scope.
+- **[Entra ID + Intune Lab](entra-intune-lab/)** — Microsoft 365 Business Premium tenant with a Windows 11 Pro test VM: test user creation, Entra Join, verified MDM enrollment (`whoami`, `dsregcmd /status`). Conditional Access, compliance, and app deployment are next steps, not yet claimed.
 
-### ☁️ [Entra ID + Intune Lab](entra-intune-lab/)
-A Microsoft 365 Business Premium trial tenant with a Windows 11 Pro test VM: test user creation, Entra Join via work/school setup, and verified MDM enrollment — confirmed with `whoami`, `dsregcmd /status`, and Settings > Access work or school. Windows Hello PIN was not set up. Conditional Access, compliance, and app deployment are next steps, not yet claimed.
-→ [Full write-up + 3 redacted screenshots](entra-intune-lab/)
+### 🖥️ Servers & Directory
+- **[Azure Windows Server 2025 VM Lab](azure-windows-server-vm-lab/)** — Windows Server 2025 Datacenter VM built from scratch: sizing/capacity troubleshooting, NSG-locked RDP, static private IP, auto-shutdown cost control, AD DS + IIS installation, domain-controller promotion, `nltest`/`dcdiag` health checks, intranet host-header verification. 32 redacted screenshots.
+- **[Active Directory Home Lab](active-directory-lab/)** — multi-machine Windows domain in VMware/VirtualBox: two Server 2025 domain controllers, domain-joined Windows 11 clients, OU design, AD sites, Group Policy, DNS — including a replication-failure diagnosis I troubleshot and fixed myself.
 
-### 🎫 [Service Desk Simulator — 30 Tickets Resolved](service-desk-simulator/)
-30 simulated support tickets across account/access, network, hardware, printers, and mobile — practicing the full ticket lifecycle: intake, troubleshooting, documentation, resolution, and escalation.
-→ [Breakdown by category](service-desk-simulator/)
+### 🚀 Cloud & DevOps
+- **[Azure Kubernetes Service Lab](azure-kubernetes-service-lab/)** — AKS cluster (Free tier, 1 node) connected via Cloud Shell: `az aks get-credentials`, `kubectl get nodes/pods`, system pods verified Running.
+- **[Static Web App + GitHub Actions CI/CD](azure-static-web-app-cicd/)** — landing page deployed live to Azure Static Web Apps (Free tier), published on every push to `main`, deployment token stored only as a GitHub Actions secret.
+- **[Azure DevOps Pipeline Lab](azure-devops-pipeline/)** — Azure DevOps organization + project deploying the same site through a YAML pipeline with a secret variable.
 
-### ☁️ [Azure Static Web App + GitHub Actions CI/CD Lab](azure-static-web-app-cicd/)
-Deployed a Boss Tech IT Lab landing page live to Azure Static Web Apps (Free tier) with a GitHub Actions workflow that publishes on every push to `main` — first run succeeded in 49 seconds, with the deployment token stored only as a GitHub Actions secret.
-→ [Full write-up + proof links](azure-static-web-app-cicd/)
+### 🎫 Support Practice
+- **[Service Desk Simulator — 30 Tickets Resolved](service-desk-simulator/)** — 30 simulated tickets across account/access, network, hardware, printers, and mobile: intake, troubleshooting, documentation, resolution, escalation.
 
 ## Technical Skills
-Microsoft Azure · Azure Virtual Machines · NSGs · Active Directory · Group Policy · DNS · TCP/IP & static IP configuration · Windows 10/11 · Windows Server · IIS · VMware Workstation · VirtualBox · User account management · Ticketing workflow · Hardware troubleshooting · Microsoft Entra ID (device join, in progress) · Microsoft Intune (device enrollment verified)
+
+Microsoft Azure (VMs, VNets, subnets, NSGs, route tables, load balancers, RBAC, AKS, Static Web Apps) · Azure DevOps · GitHub Actions · Active Directory · Group Policy · DNS · TCP/IP & static IP configuration · Windows 10/11 · Windows Server · IIS · VMware Workstation · VirtualBox · User account management · Ticketing workflow · Hardware troubleshooting · Microsoft Entra ID · Microsoft Intune
 
 ---
 
