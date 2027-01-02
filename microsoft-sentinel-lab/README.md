@@ -36,3 +36,4 @@ For an online retailer handling sensitive customer and payment data: Sentinel ce
 - Key learning: the policy both creates the diagnostic setting now (remediation) and keeps it in place — if the log pipeline is removed, policy puts it back. An audit trail nobody can quietly switch off.
 - Generated a harmless test event (a resource-group tag change) to verify ingestion.
 - Opened the **Azure Activity Workbook** template: top active resource groups, activities over time, caller activities, failures and warnings. Charts populate once Activity logs land in the `AzureActivity` table.
+- Verified ingestion with KQL against the `AzureActivity` table: rows returned for the diagnostic-settings creation and the policy's DeployIfNotExists action, all Success. Connector proven end to end — policy created the pipeline, remediation completed, logs landed in Sentinel.
