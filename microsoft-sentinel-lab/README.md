@@ -37,3 +37,21 @@ For an online retailer handling sensitive customer and payment data: Sentinel ce
 - Generated a harmless test event (a resource-group tag change) to verify ingestion.
 - Opened the **Azure Activity Workbook** template: top active resource groups, activities over time, caller activities, failures and warnings. Charts populate once Activity logs land in the `AzureActivity` table.
 - Verified ingestion with KQL against the `AzureActivity` table: rows returned for the diagnostic-settings creation and the policy's DeployIfNotExists action, all Success. Connector proven end to end — policy created the pipeline, remediation completed, logs landed in Sentinel.
+
+## Proof
+
+![Policy remediation Complete, 1 of 1](01-policy-remediation-complete.png)
+
+*Policy remediation Complete, 1 of 1*
+
+![KQL rows in AzureActivity table](02-azureactivity-kql-rows.png)
+
+*KQL rows in AzureActivity table*
+
+![Azure Activity Workbook saved](03-workbook-saved.png)
+
+*Azure Activity Workbook saved*
+
+![Workbook charting live activity](04-workbook-live.png)
+
+*Workbook charting live activity*
