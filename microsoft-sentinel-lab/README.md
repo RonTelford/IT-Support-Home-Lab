@@ -28,3 +28,11 @@ Key learning: Sentinel is cloud-native SIEM/SOAR on top of Log Analytics. There 
 ## Retail scenario mapping
 
 For an online retailer handling sensitive customer and payment data: Sentinel centralizes security logs, custom detection rules watch for environment-specific threats (unusual sign-ins, privilege changes, policy changes), and Workbooks give leadership a live security picture — with ingestion caps keeping cost predictable.
+
+## Azure Activity connector (Jan 2, 2027)
+
+- Installed the **Azure Activity** solution from the Sentinel Content hub in the Microsoft Defender portal (the Azure portal Content hub now redirects there). The solution brings 1 data connector, 2 Workbooks, 14 analytic rule templates, and hunting queries.
+- Connected the subscription through the diagnostic-settings pipeline: an Azure Policy assignment, **"Configure Azure Activity logs to stream to specified Log Analytics workspace"**, scoped to the subscription, pointing at the Sentinel workspace, with a remediation task and a system-assigned managed identity (Monitoring Contributor + Log Analytics Contributor).
+- Key learning: the policy both creates the diagnostic setting now (remediation) and keeps it in place — if the log pipeline is removed, policy puts it back. An audit trail nobody can quietly switch off.
+- Generated a harmless test event (a resource-group tag change) to verify ingestion.
+- Opened the **Azure Activity Workbook** template: top active resource groups, activities over time, caller activities, failures and warnings. Charts populate once Activity logs land in the `AzureActivity` table.
