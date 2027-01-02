@@ -28,3 +28,17 @@ Key learning: application secrets belong in Key Vault, retrieved at runtime thro
 ## Retail scenario mapping
 
 For an online retailer handling sensitive customer and payment data: Policy enforces tagging/compliance rules across resource groups, Key Vault centralizes database connection strings and API keys with RBAC-controlled access and audit logging, and private endpoints keep the vault off the public internet.
+
+## Proof
+
+![Assigning Require a tag and its value policy scoped to vnet-lab_group](01-policy-assignment.png)
+
+*Assigning Require a tag and its value policy scoped to vnet-lab_group*
+
+![Key Vault kv-retail-lab516 deployment complete, tagged CostCenter=Retail — allow test](02-key-vault-deployment-complete.png)
+
+*Key Vault kv-retail-lab516 deployment complete, tagged CostCenter=Retail — allow test*
+
+![Placeholder secret lab-connection-string created, Enabled](03-secret-created-enabled.png)
+
+*Placeholder secret lab-connection-string created, Enabled*
